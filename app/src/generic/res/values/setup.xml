@@ -7,4 +7,9 @@
 <resources>
     <string name="nc_app_name">Sanita Talk</string>
     <string name="nc_app_product_name">Sanita Talk</string>
+    <string name="nc_server_product_name">Sanita Cloud</string>
+
+    <!-- Always log in to Sanita Cloud: skips the server address screen -->
+    <string name="weblogin_url" translatable="false">https://sanita.withco.cloud</string>
+    <bool name="hide_provider">true</bool>
 </resources>
