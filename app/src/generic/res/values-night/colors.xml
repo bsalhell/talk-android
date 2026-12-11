@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Sanita Talk - Android Client
+  ~
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <color name="colorPrimary">#BF2A43</color>
+    <color name="colorPrimaryDark">#9A1F35</color>
+</resources>
