@@ -41,6 +41,8 @@ import com.nextcloud.talk.models.json.tags.ConversationTagsOverall
 import com.nextcloud.talk.models.json.tags.CreateConversationTagRequestDto
 import com.nextcloud.talk.models.json.tags.ReorderConversationTagsRequestDto
 import com.nextcloud.talk.models.json.tags.UpdateConversationTagRequestDto
+import com.nextcloud.talk.models.json.teams.TeamResourcesOverall
+import com.nextcloud.talk.models.json.teams.TeamsOverall
 import com.nextcloud.talk.models.json.generic.StatusDto
 import com.nextcloud.talk.models.json.testNotification.TestNotificationOverall
 import com.nextcloud.talk.models.json.threads.ThreadOverall
@@ -277,6 +279,18 @@ interface NcApiCoroutines {
         @Header("Authorization") authorization: String,
         @Url url: String
     ): GenericOverall
+
+    @GET
+    suspend fun getTeams(
+        @Header("Authorization") authorization: String,
+        @Url url: String
+    ): TeamsOverall
+
+    @GET
+    suspend fun getTeamResources(
+        @Header("Authorization") authorization: String,
+        @Url url: String
+    ): TeamResourcesOverall
 
     @GET
     suspend fun getConversationTags(

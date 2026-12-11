@@ -75,6 +75,7 @@ import com.nextcloud.talk.conversationlist.ui.ConversationsListScreenCallbacks
 import com.nextcloud.talk.conversationlist.ui.ConversationsListScreenState
 import com.nextcloud.talk.conversationlist.viewmodels.ConversationsListViewModel
 import com.nextcloud.talk.conversationtags.viewmodels.ConversationTagsViewModel
+import com.nextcloud.talk.communities.viewmodels.CommunitiesViewModel
 import com.nextcloud.talk.dagger.modules.assistedViewModels
 import com.nextcloud.talk.data.network.NetworkMonitor
 import com.nextcloud.talk.data.network.ServerConnectionInterceptor
@@ -182,6 +183,9 @@ class ConversationsListActivity : BaseActivity() {
     lateinit var conversationTagsViewModelFactory: ConversationTagsViewModel.Factory
 
     @Inject
+    lateinit var communitiesViewModelFactory: CommunitiesViewModel.Factory
+
+    @Inject
     lateinit var networkMonitor: NetworkMonitor
 
     @Inject
@@ -206,6 +210,10 @@ class ConversationsListActivity : BaseActivity() {
 
     val conversationTagsViewModel: ConversationTagsViewModel by assistedViewModels {
         conversationTagsViewModelFactory.build(currentUser)
+    }
+
+    val communitiesViewModel: CommunitiesViewModel by assistedViewModels {
+        communitiesViewModelFactory.build(currentUser)
     }
 
     private lateinit var currentUser: User
@@ -336,6 +344,7 @@ class ConversationsListActivity : BaseActivity() {
                 tagsViewModel = conversationTagsViewModel,
                 state = buildScreenState(),
                 callbacks = buildScreenCallbacks(),
+                communitiesViewModel = communitiesViewModel,
                 audioPlayer = {
                     val audioState by chatAudioPlayer.state.collectAsStateWithLifecycle()
                     ChatAudioPlayerHost(state = audioState, callbacks = audioPlayerCallbacks)

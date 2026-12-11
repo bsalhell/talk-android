@@ -35,6 +35,8 @@ import com.nextcloud.talk.conversationlist.data.network.ConversationListUpdater
 import com.nextcloud.talk.conversationlist.data.network.ConversationsNetworkDataSource
 import com.nextcloud.talk.conversationlist.data.network.OfflineFirstConversationsRepository
 import com.nextcloud.talk.conversationlist.data.network.RetrofitConversationsNetwork
+import com.nextcloud.talk.communities.data.CommunitiesRepository
+import com.nextcloud.talk.communities.data.CommunitiesRepositoryImpl
 import com.nextcloud.talk.conversationtags.data.ConversationTagsRepository
 import com.nextcloud.talk.conversationtags.data.ConversationTagsRepositoryImpl
 import com.nextcloud.talk.data.database.dao.ChatBlocksDao
@@ -243,6 +245,10 @@ class RepositoryModule {
     @Provides
     fun provideThreadsRepository(ncApiCoroutines: NcApiCoroutines): ThreadsRepository =
         ThreadsRepositoryImpl(ncApiCoroutines)
+
+    @Provides
+    fun provideCommunitiesRepository(ncApiCoroutines: NcApiCoroutines): CommunitiesRepository =
+        CommunitiesRepositoryImpl(ncApiCoroutines)
 
     @Provides
     fun provideConversationTagsRepository(ncApiCoroutines: NcApiCoroutines): ConversationTagsRepository =

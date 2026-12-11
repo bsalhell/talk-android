@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Sanita Talk - Android Client
+  ~
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="sanita_tab_chats">Chats</string>
+    <string name="sanita_tab_communities">Communities</string>
+    <string name="sanita_communities_empty_title">No communities yet</string>
+    <string name="sanita_communities_empty_body">Communities are Teams in Sanita Cloud. Ask an administrator to add you to a Team and share its chats with it.</string>
+    <string name="sanita_communities_unavailable_title">Communities are not available</string>
+    <string name="sanita_communities_unavailable_body">This server does not support Teams. It needs Nextcloud 29 or later with the Teams (Circles) app enabled.</string>
+    <string name="sanita_communities_error_title">Could not load communities</string>
+    <string name="sanita_communities_error_body">Check your connection and try again.</string>
+    <string name="sanita_community_chats_header">Chats in this community</string>
+    <string name="sanita_community_no_chats">You are not in any of this community\'s chats yet.</string>
+    <plurals name="sanita_community_members">
+        <item quantity="one">%d member</item>
+        <item quantity="other">%d members</item>
+    </plurals>
+    <plurals name="sanita_community_chats">
+        <item quantity="one">%d chat</item>
+        <item quantity="other">%d chats</item>
+    </plurals>
+    <plurals name="sanita_community_not_joined">
+        <item quantity="one">%d more chat you have not joined</item>
+        <item quantity="other">%d more chats you have not joined</item>
+    </plurals>
+</resources>

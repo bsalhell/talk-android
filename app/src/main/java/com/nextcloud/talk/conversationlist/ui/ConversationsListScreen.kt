@@ -12,6 +12,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -23,7 +24,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.outlined.Chat
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
@@ -37,9 +49,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -61,6 +76,8 @@ import com.nextcloud.talk.models.json.conversations.ConversationEnums
 import com.nextcloud.talk.models.json.participants.ParticipantDto
 import com.nextcloud.talk.models.json.tags.ConversationTagDto
 import com.nextcloud.talk.chooseaccount.ChooseAccountDialogCompose
+import com.nextcloud.talk.communities.ui.CommunitiesScreen
+import com.nextcloud.talk.communities.viewmodels.CommunitiesViewModel
 import com.nextcloud.talk.ui.dialog.FilterConversationFragment.Companion.ARCHIVE
 import com.nextcloud.talk.ui.dialog.FilterConversationFragment.Companion.DEFAULT
 import com.nextcloud.talk.ui.theme.ViewThemeUtils
@@ -73,6 +90,9 @@ import kotlinx.coroutines.launch
 
 private const val SEARCH_MIN_CHARS = 1
 private const val OVERLAY_MARGIN = 16
+private const val TAB_CHATS = 0
+private const val TAB_COMMUNITIES = 1
+private const val MAX_BADGE_COUNT = 99
 
 @Suppress("LongParameterList")
 data class ConversationsListScreenState(
@@ -129,6 +149,7 @@ fun ConversationsListScreen(
     tagsViewModel: ConversationTagsViewModel,
     state: ConversationsListScreenState,
     callbacks: ConversationsListScreenCallbacks,
+    communitiesViewModel: CommunitiesViewModel? = null,
     audioPlayer: @Composable () -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -199,6 +220,11 @@ fun ConversationsListScreen(
 
     val isPickingConversation = showShareTo || isForward
 
+    var selectedTab by rememberSaveable { mutableIntStateOf(TAB_CHATS) }
+    val showBottomTabs = communitiesViewModel != null && !isPickingConversation && !isSearchActive
+    val isCommunitiesTab = showBottomTabs && selectedTab == TAB_COMMUNITIES
+    val unreadChatsCount = remember(rooms) { rooms.count { it.unreadMessages > 0 } }
+
     val mode: TopBarMode = when {
         isSearchActive -> TopBarMode.SearchActive(
             query = searchQuery,
@@ -263,7 +289,10 @@ fun ConversationsListScreen(
                         ),
                         actions = ConversationListTopBarActions(
                             onSearchQueryChange = { viewModel.setSearchQuery(it) },
-                            onSearchActivate = { viewModel.setIsSearchActive(true) },
+                            onSearchActivate = {
+                                selectedTab = TAB_CHATS
+                                viewModel.setIsSearchActive(true)
+                            },
                             onSearchClose = {
                                 viewModel.setIsSearchActive(false)
                                 coroutineScope.launch { lazyListState.scrollToItem(0) }
@@ -276,6 +305,44 @@ fun ConversationsListScreen(
                         )
                     )
                     audioPlayer()
+                }
+            },
+            bottomBar = {
+                if (showBottomTabs) {
+                    NavigationBar {
+                        NavigationBarItem(
+                            selected = selectedTab == TAB_CHATS,
+                            onClick = { selectedTab = TAB_CHATS },
+                            icon = {
+                                BadgedBox(badge = {
+                                    if (unreadChatsCount > 0) {
+                                        Badge { Text(unreadChatsCount.coerceAtMost(MAX_BADGE_COUNT).toString()) }
+                                    }
+                                }) {
+                                    Icon(
+                                        if (selectedTab == TAB_CHATS) {
+                                            Icons.AutoMirrored.Filled.Chat
+                                        } else {
+                                            Icons.AutoMirrored.Outlined.Chat
+                                        },
+                                        contentDescription = null
+                                    )
+                                }
+                            },
+                            label = { Text(stringResource(R.string.sanita_tab_chats)) }
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == TAB_COMMUNITIES,
+                            onClick = { selectedTab = TAB_COMMUNITIES },
+                            icon = {
+                                Icon(
+                                    if (selectedTab == TAB_COMMUNITIES) Icons.Filled.Groups else Icons.Outlined.Groups,
+                                    contentDescription = null
+                                )
+                            },
+                            label = { Text(stringResource(R.string.sanita_tab_communities)) }
+                        )
+                    }
                 }
             }
         ) { paddingValues ->
@@ -305,6 +372,16 @@ fun ConversationsListScreen(
                             .fillMaxWidth()
                     ) {
                         when {
+                            isCommunitiesTab && communitiesViewModel != null && state.currentUser != null ->
+                                CommunitiesScreen(
+                                    viewModel = communitiesViewModel,
+                                    rooms = rooms,
+                                    currentUser = state.currentUser,
+                                    onConversationClick = callbacks.onConversationClick,
+                                    onConversationLongClick = callbacks.onConversationLongClick,
+                                    contentPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding())
+                                )
+
                             showSearchNoResults ->
                                 Box(
                                     modifier = Modifier
@@ -359,7 +436,7 @@ fun ConversationsListScreen(
                                 )
                         }
                         // Empty-state overlay (centered; handles its own visibility)
-                        if (!effectiveShimmerVisible) {
+                        if (!effectiveShimmerVisible && !isCommunitiesTab) {
                             Box(
                                 modifier = Modifier.fillMaxSize(),
                                 contentAlignment = Alignment.Center
@@ -373,7 +450,7 @@ fun ConversationsListScreen(
                             }
                         }
                         // Shimmer overlay (on top while first load is in progress)
-                        ConversationListSkeleton(isVisible = effectiveShimmerVisible)
+                        ConversationListSkeleton(isVisible = effectiveShimmerVisible && !isCommunitiesTab)
                     }
                 }
 
@@ -385,14 +462,14 @@ fun ConversationsListScreen(
                 ) {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         UnreadMentionBubble(
-                            visible = showUnreadBubble && !isSearchActive,
+                            visible = showUnreadBubble && !isSearchActive && !isCommunitiesTab,
                             onClick = callbacks.onUnreadBubbleClick,
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
                                 .padding(bottom = OVERLAY_MARGIN.dp)
                         )
                         ConversationListFab(
-                            isVisible = isFabVisible && !isSearchActive,
+                            isVisible = isFabVisible && !isSearchActive && !isCommunitiesTab,
                             isEnabled = isOnline,
                             onClick = callbacks.onFabClick,
                             modifier = Modifier

@@ -207,6 +207,11 @@ object ApiUtils {
     fun getUrlForImportantConversation(baseUrl: String, roomToken: String): String =
         "$baseUrl$OCS_API_VERSION/apps/spreed/api/v4/room/$roomToken/important"
 
+    fun getUrlForTeams(baseUrl: String): String = "$baseUrl$OCS_API_VERSION/apps/circles/circles"
+
+    fun getUrlForTeamResources(baseUrl: String, teamId: String): String =
+        "$baseUrl$OCS_API_VERSION/teams/${Uri.encode(teamId)}/resources"
+
     fun getUrlForConversationTags(baseUrl: String): String = "$baseUrl$OCS_API_VERSION/apps/spreed/api/v4/tags"
 
     fun getUrlForConversationTag(baseUrl: String, tagId: String): String =

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Sanita Talk - Android Client
+  ~
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="sanita_tab_chats">Chatter</string>
+    <string name="sanita_tab_communities">Fellesskap</string>
+    <string name="sanita_communities_empty_title">Ingen fellesskap ennå</string>
+    <string name="sanita_communities_empty_body">Fellesskap er Team i Sanita Cloud. Be en administrator legge deg til i et Team og dele chattene sine med det.</string>
+    <string name="sanita_communities_unavailable_title">Fellesskap er ikke tilgjengelig</string>
+    <string name="sanita_communities_unavailable_body">Denne serveren støtter ikke Team. Den trenger Nextcloud 29 eller nyere med Team-appen (Circles) aktivert.</string>
+    <string name="sanita_communities_error_title">Kunne ikke laste fellesskap</string>
+    <string name="sanita_communities_error_body">Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="sanita_community_chats_header">Chatter i dette fellesskapet</string>
+    <string name="sanita_community_no_chats">Du er ikke med i noen av fellesskapets chatter ennå.</string>
+    <plurals name="sanita_community_members">
+        <item quantity="one">%d medlem</item>
+        <item quantity="other">%d medlemmer</item>
+    </plurals>
+    <plurals name="sanita_community_chats">
+        <item quantity="one">%d chat</item>
+        <item quantity="other">%d chatter</item>
+    </plurals>
+    <plurals name="sanita_community_not_joined">
+        <item quantity="one">%d chat til som du ikke er med i</item>
+        <item quantity="other">%d chatter til som du ikke er med i</item>
+    </plurals>
+</resources>
