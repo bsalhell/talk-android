@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Sanita Talk - Android Client
+  ~
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<resources>
+    <string name="nc_app_name">Sanita Talk</string>
+    <string name="nc_app_product_name">Sanita Talk</string>
+</resources>

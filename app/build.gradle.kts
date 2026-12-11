@@ -82,16 +82,19 @@ android {
     productFlavors {
         // used for f-droid
         create("generic") {
-            applicationId = "com.nextcloud.talk2"
+            applicationId = "no.sanita.talk"
             dimension = "default"
+            resValue("string", "nc_account_type", "no.sanita.talk")
         }
         create("gplay") {
             applicationId = "com.nextcloud.talk2"
             dimension = "default"
+            resValue("string", "nc_account_type", "com.nextcloud.talk2")
         }
         create("qa") {
             applicationId = "com.nextcloud.talk2.qa"
             dimension = "default"
+            resValue("string", "nc_account_type", "com.nextcloud.talk2.qa")
             versionCode = 1
             versionName = "1"
         }
@@ -147,6 +150,7 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
+        resValues = true
         compose = true
     }
 
